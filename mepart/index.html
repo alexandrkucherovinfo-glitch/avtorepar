@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта связей: Мепарт точка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060A12;--panel:#0C1322;--panel2:#101A2E;--line:#1C2A45;--line2:#2A3B5E;--fg:#DCE6F7;--muted:#7E8DAA;--dim:#4A5A7A;--cyan:#43D3FF;--violet:#9A86FF;--amber:#FFB547;--green:#46E3A3;--coral:#FF6F6F;--rose:#FF8FD1;
+--fd:"Unbounded","Onest",system-ui,sans-serif;--fb:"Onest",system-ui,-apple-system,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--fb);font-size:14px;line-height:1.45;
+background-image:radial-gradient(1200px 600px at 70% -10%,rgba(67,211,255,.07),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(154,134,255,.06),transparent 60%)}
+a{color:var(--cyan)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px 40px}
+.top{position:sticky;top:0;z-index:5;background:rgba(6,10,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.logo{width:34px;height:34px;border:1px solid var(--amber);border-radius:8px;display:grid;place-items:center;font-family:var(--fd);font-weight:700;color:var(--amber);font-size:14px;box-shadow:0 0 18px rgba(255,181,71,.25) inset}
+h1{font-family:var(--fd);font-size:15px;letter-spacing:.06em;margin:0}
+.sub{font-family:var(--fm);font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kpis{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.kpi{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 9px}
+.kpi b{display:block;font-family:var(--fm);font-size:15px} .kpi span{font-size:10.5px;color:var(--muted)}
+.arg{margin:18px 0 10px;border:1px solid var(--amber);background:rgba(255,181,71,.06);border-radius:10px;padding:14px 18px}
+.arg .k{font-family:var(--fm);font-size:11px;color:var(--amber);letter-spacing:.1em}
+.arg p{margin:6px 0 0;font-size:16px}
+.map{border:1px solid var(--line);background:rgba(12,19,34,.6);border-radius:12px;padding:8px;overflow-x:auto}
+.map svg{display:block;width:100%;min-width:980px;height:auto}
+.gt{font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.12em}
+.nl{font-family:var(--fb);font-size:14px;font-weight:600;fill:var(--fg)}
+.nd{font-family:var(--fb);font-size:11.5px;fill:var(--muted)}
+.tg{font-family:var(--fm);font-size:9.5px;letter-spacing:.1em}
+.cn{font-family:var(--fd);font-size:20px;font-weight:700;fill:var(--amber)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 4px}
+.legend i{display:inline-block;width:26px;border-top:2px solid var(--fg);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}
+h2{font-family:var(--fd);font-size:14px;letter-spacing:.06em;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:var(--fm);font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--line2);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.mut{color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.pill{font-family:var(--fm);font-size:10.5px;padding:2px 7px;border-radius:20px;border:1px solid;white-space:nowrap}
+.pill.f{color:var(--cyan);border-color:var(--cyan)} .pill.r{color:var(--green);border-color:var(--green)} .pill.o{color:var(--coral);border-color:var(--coral)} .pill.c{color:var(--violet);border-color:var(--violet)} .pill.w{color:var(--amber);border-color:var(--amber)}
+.foot{font-size:12px;color:var(--dim);margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card2{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px}
+.card2 .n{font-family:var(--fm);font-size:11px;color:var(--amber);letter-spacing:.1em}
+.card2 b{display:block;margin:4px 0;font-size:14px}
+.card2 span{color:var(--muted);font-size:12.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.note{border:1px dashed var(--amber);border-radius:10px;padding:12px 16px;margin-top:18px;color:var(--fg)}
+.note b{color:var(--amber)}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toplinks a,.footlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:8px;text-decoration:none;font-family:var(--fm);font-size:12.5px;font-weight:600;border:1px solid var(--cyan);color:var(--cyan);background:var(--panel)}
+.toplinks a.home,.footlinks a.home{border-color:var(--amber);color:var(--amber)}
+.footlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:720px){.toplinks,.footlinks{width:100%}.toplinks a,.footlinks a{flex:1 1 180px}}
+</style></head><body>
+<div class="top"><div class="top-in"><div class="logo">М</div><div><h1>КАРТА СВЯЗЕЙ: МЕПАРТ ТОЧКА</h1><div class="sub">сеть одного дистрибьютора · aftersales РФ · по презентации «Мепарт точка», ноябрь 2026</div></div>
+<div class="kpis"><div class="kpi"><b>10 000</b><span>автосервисов · цель</span></div><div class="kpi"><b>5 000</b><span>магазинов · цель</span></div><div class="kpi"><b>4-4,3 трлн ₽</b><span>рынок ремонта в год · расчёт</span></div><div class="kpi"><b>124 793</b><span>автосервиса · факт</span></div><div class="kpi"><b>842</b><span>дистрибьютора в базе · факт</span></div></div>
+<div class="toplinks"><a class="home" href="/">Открыть avtorepar</a><a href="/zapo/">Карта связей ZAPO</a><a href="/graph/">Карта отрасли</a></div></div></div>
+<div class="wrap">
+<div class="arg"><div class="k">ГЛАВНЫЙ АРГУМЕНТ</div><p>QR-заказ с VIN закрывает пробел «машина - запчасть». VIN, заказ-наряд и запчасть живут в разных системах, и связку «эта машина - этот наряд - эта деталь» не видит никто. QR-заказ Мепарт собирает VIN, ID сервиса и артикул детали в одной записи. Цель - сеть из 10 000 автосервисов и 5 000 магазинов запчастей вокруг одного дистрибьютора, Мепарт.</p></div>
+
+<div class="map"><svg viewBox="0 0 1280 782" role="img" aria-label="Карта связей Мепарт точка" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="cg"><stop offset="0" stop-color="#FFB547" stop-opacity=".35"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient></defs>
+<text x="30" y="60" class="gt" fill="#43D3FF">РЫНОК И ДЕНЬГИ</text>
+<path d="M360,99.0 C500.0,99.0 500.0,330 640,330" fill="none" stroke="#43D3FF" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>Рынок ремонта 4-4,3 трлн ₽ в год: запчасти 2,8-3,1 трлн + услуги СТО 1,2 трлн. расчёт</title><rect x="30" y="74" width="330" height="50" rx="8" fill="#101A2E" stroke="#43D3FF" stroke-opacity=".7"/><text x="42" y="94" class="nl">Рынок ремонта</text><text x="350" y="92" class="tg" text-anchor="end" fill="#46E3A3">РАСЧЁТ</text><text x="42" y="112" class="nd">4-4,3 трлн ₽ в год: запчасти 2,8-3,1 + услуги СТО 1,2</text></g>
+<path d="M360,161.0 C500.0,161.0 500.0,330 640,330" fill="none" stroke="#43D3FF" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>124 793 автосервиса, 80% - ИП, сентябрь 2026; 52,8 млн легковых авто. факт</title><rect x="30" y="136" width="330" height="50" rx="8" fill="#101A2E" stroke="#43D3FF" stroke-opacity=".7"/><text x="42" y="156" class="nl">Автосервисы и парк</text><text x="350" y="154" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="42" y="174" class="nd">124 793 СТО (80% ИП); 52,8 млн легковых авто</text></g>
+<path d="M360,223.0 C500.0,223.0 500.0,330 640,330" fill="none" stroke="#43D3FF" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>842 дистрибьютора в базе, Мепарт - один из них. факт</title><rect x="30" y="198" width="330" height="50" rx="8" fill="#101A2E" stroke="#43D3FF" stroke-opacity=".7"/><text x="42" y="218" class="nl">842 дистрибьютора</text><text x="350" y="216" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="42" y="236" class="nd">Мепарт сегодня - один из 842</text></g>
+<path d="M360,285.0 C500.0,285.0 500.0,330 640,330" fill="none" stroke="#43D3FF" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>Онлайн-канал ~1 трлн ₽ в год (247 млрд × 4). расчёт</title><rect x="30" y="260" width="330" height="50" rx="8" fill="#101A2E" stroke="#43D3FF" stroke-opacity=".7"/><text x="42" y="280" class="nl">Онлайн-канал</text><text x="350" y="278" class="tg" text-anchor="end" fill="#46E3A3">РАСЧЁТ</text><text x="42" y="298" class="nd">~1 трлн ₽ в год (247 млрд × 4)</text></g>
+
+<text x="30" y="402" class="gt" fill="#FF6F6F">КТО УЖЕ СОБРАЛ СТО</text>
+<path d="M360,441.0 C500.0,441.0 500.0,330 640,330" fill="none" stroke="#FF6F6F" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>Big4: Армтек, Форум-Авто, Берг + Москворечье, ПартКом. факт</title><rect x="30" y="416" width="330" height="50" rx="8" fill="#101A2E" stroke="#FF6F6F" stroke-opacity=".7"/><text x="42" y="436" class="nl">Большая четвёрка</text><text x="350" y="434" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="42" y="454" class="nd">Армтек, Форум-Авто, Берг, ПартКом</text></g>
+<path d="M360,503.0 C500.0,503.0 500.0,330 640,330" fill="none" stroke="#FF6F6F" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>Свой Механик ~10 000 СТО (Росско), EveryCar ~9 000 СТО (АВТОКОМ). факт</title><rect x="30" y="478" width="330" height="50" rx="8" fill="#101A2E" stroke="#FF6F6F" stroke-opacity=".7"/><text x="42" y="498" class="nl">Сети СТО</text><text x="350" y="496" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="42" y="516" class="nd">Свой Механик ~10 000 (Росско), EveryCar ~9 000 (АВТОКОМ)</text></g>
+<path d="M360,565.0 C500.0,565.0 500.0,330 640,330" fill="none" stroke="#FF6F6F" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>70 брендов из 161 рассеяны по независимым вне союзов. факт</title><rect x="30" y="540" width="330" height="50" rx="8" fill="#101A2E" stroke="#FF6F6F" stroke-opacity=".7"/><text x="42" y="560" class="nl">Бренды вне союзов</text><text x="350" y="558" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="42" y="578" class="nd">70 брендов из 161 у независимых дистрибьюторов</text></g>
+
+<text x="920" y="60" class="gt" fill="#FFB547">МЕПАРТ СЕГОДНЯ</text>
+<path d="M920,99.0 C780.0,99.0 780.0,330 640,330" fill="none" stroke="#FFB547" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>Мепарт (Торгзап) сегодня: вне союзов и Big4, склад или поставки через ОАЭ, СТМ Kurosai; доля в закупках СТО ниже 1%. оценка</title><rect x="920" y="74" width="330" height="50" rx="8" fill="#101A2E" stroke="#FFB547" stroke-opacity=".7"/><text x="932" y="94" class="nl">Мепарт (Торгзап)</text><text x="1240" y="92" class="tg" text-anchor="end" fill="#FF6F6F">ОЦЕНКА</text><text x="932" y="112" class="nd">вне союзов и Big4, СТМ Kurosai; доля в закупках СТО ниже 1%</text></g>
+<path d="M920,161.0 C780.0,161.0 780.0,330 640,330" fill="none" stroke="#FFB547" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>Склад Мепарт: 2+ млн позиций, ВЭД, оборотка. презентация «Мепарт точка»</title><rect x="920" y="136" width="330" height="50" rx="8" fill="#101A2E" stroke="#FFB547" stroke-opacity=".7"/><text x="932" y="156" class="nl">Склад Мепарт</text><text x="1240" y="154" class="tg" text-anchor="end" fill="#9A86FF">ПРЕЗЕНТАЦИЯ</text><text x="932" y="174" class="nd">2+ млн позиций, ВЭД, оборотка</text></g>
+<path d="M920,223.0 C780.0,223.0 780.0,330 640,330" fill="none" stroke="#FFB547" stroke-opacity=".55" stroke-width="1.3"/>
+<g><title>Тест QR-заказов с ZAPO согласован; прайс Мепарт на сайт ZAPO. факт, встреча в Мепарт 19.11.2026</title><rect x="920" y="198" width="330" height="50" rx="8" fill="#101A2E" stroke="#FFB547" stroke-opacity=".7"/><text x="932" y="218" class="nl">Тест QR-заказов с ZAPO</text><text x="1240" y="216" class="tg" text-anchor="end" fill="#43D3FF">ФАКТ</text><text x="932" y="236" class="nd">согласован, прайс Мепарт на сайт ZAPO (19.11.2026)</text></g>
+
+<text x="920" y="340" class="gt" fill="#46E3A3">С РЕШЕНИЕМ «МЕПАРТ ТОЧКА»</text>
+<path d="M920,379.0 C780.0,379.0 780.0,330 640,330" fill="none" stroke="#46E3A3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>Сеть: 10 000 автосервисов и 5 000 магазинов, запись VIN + наряд + SKU. цель</title><rect x="920" y="354" width="330" height="50" rx="8" fill="#101A2E" stroke="#46E3A3" stroke-opacity=".7"/><text x="932" y="374" class="nl">Сеть сервисов и магазинов</text><text x="1240" y="372" class="tg" text-anchor="end" fill="#9A86FF">ЦЕЛЬ</text><text x="932" y="392" class="nd">10 000 СТО и 5 000 магазинов, запись VIN + наряд + SKU</text></g>
+<path d="M920,441.0 C780.0,441.0 780.0,330 640,330" fill="none" stroke="#46E3A3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>QR-заказ с VIN: машина и деталь в одном заказе. расчёт</title><rect x="920" y="416" width="330" height="50" rx="8" fill="#101A2E" stroke="#46E3A3" stroke-opacity=".7"/><text x="932" y="436" class="nl">QR-заказ с VIN</text><text x="1240" y="434" class="tg" text-anchor="end" fill="#46E3A3">РАСЧЁТ</text><text x="932" y="454" class="nd">машина и деталь в одном заказе</text></g>
+<path d="M920,503.0 C780.0,503.0 780.0,330 640,330" fill="none" stroke="#46E3A3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>QR-франшиза ZAPO: магазин без склада и аренды. расчёт</title><rect x="920" y="478" width="330" height="50" rx="8" fill="#101A2E" stroke="#46E3A3" stroke-opacity=".7"/><text x="932" y="498" class="nl">QR-франшиза ZAPO</text><text x="1240" y="496" class="tg" text-anchor="end" fill="#46E3A3">РАСЧЁТ</text><text x="932" y="516" class="nd">магазин без склада и аренды</text></g>
+<path d="M920,565.0 C780.0,565.0 780.0,330 640,330" fill="none" stroke="#46E3A3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 5"/>
+<g><title>Доля Мепарт в закупках сервиса: с 0,1% сегодня до 10% к 5-му году (допущение модели). расчёт</title><rect x="920" y="540" width="330" height="50" rx="8" fill="#101A2E" stroke="#46E3A3" stroke-opacity=".7"/><text x="932" y="560" class="nl">Доля Мепарт в закупках сервиса</text><text x="1240" y="558" class="tg" text-anchor="end" fill="#46E3A3">РАСЧЁТ</text><text x="932" y="578" class="nd">0,1% сегодня → 10% к 5-му году, допущение</text></g>
+
+<circle cx="640" cy="330" r="120" fill="url(#cg)"/><circle cx="640" cy="330" r="70" fill="#1A1406" stroke="#FFB547" stroke-width="2"/>
+<text x="640" y="322" text-anchor="middle" class="cn">МЕПАРТ</text><text x="640" y="346" text-anchor="middle" class="cn" style="font-size:16px">ТОЧКА</text><text x="640" y="366" text-anchor="middle" class="nd">сеть одного дистрибьютора</text>
+
+<text x="640" y="630" text-anchor="middle" class="gt" fill="#FF8FD1">ГДЕ РАЗРЫВ: НИКТО НЕ ВИДИТ СВЯЗКУ «VIN - ЗАКАЗ-НАРЯД - ЗАПЧАСТЬ»</text>
+<rect x="155.0" y="650" width="250" height="58" rx="8" fill="#1A0F1A" stroke="#FF8FD1" stroke-opacity=".8"/><text x="280.0" y="674" text-anchor="middle" class="nl">VIN и деньги</text><text x="280.0" y="694" text-anchor="middle" class="nd">видит платёж, не видит деталь</text>
+<line x1="413.0" y1="679" x2="507.0" y2="679" stroke="#FF8FD1" stroke-width="1.5" stroke-dasharray="3 6"/><text x="460.0" y="672" text-anchor="middle" class="tg" fill="#FF8FD1">РАЗРЫВ</text>
+<rect x="515.0" y="650" width="250" height="58" rx="8" fill="#1A0F1A" stroke="#FF8FD1" stroke-opacity=".8"/><text x="640.0" y="674" text-anchor="middle" class="nl">Заказ-наряд</text><text x="640.0" y="694" text-anchor="middle" class="nd">видит работу, не видит путь детали</text>
+<line x1="773.0" y1="679" x2="867.0" y2="679" stroke="#FF8FD1" stroke-width="1.5" stroke-dasharray="3 6"/><text x="820.0" y="672" text-anchor="middle" class="tg" fill="#FF8FD1">РАЗРЫВ</text>
+<rect x="875.0" y="650" width="250" height="58" rx="8" fill="#1A0F1A" stroke="#FF8FD1" stroke-opacity=".8"/><text x="1000.0" y="674" text-anchor="middle" class="nl">Запчасть</text><text x="1000.0" y="694" text-anchor="middle" class="nd">видит деталь, не видит машину</text>
+<path d="M175.0,708 L175.0,742 L1105.0,742 L1105.0,708" stroke="#46E3A3" stroke-width="2" fill="none"/>
+<rect x="370" y="728" width="540" height="28" rx="14" fill="#08160F" stroke="#46E3A3"/><text x="640" y="747" text-anchor="middle" class="tg" fill="#46E3A3" style="font-size:11px">С МЕПАРТ: QR-ЗАКАЗ С VIN = VIN + ID СЕРВИСА + SKU В ОДНОЙ ЗАПИСИ</text>
+</svg></div>
+<div class="legend"><span><i></i>факт: связь подтверждена источником</span><span><i class="d"></i>расчёт, оценка или цель</span><span style="color:#43D3FF">● рынок и деньги</span><span style="color:#FF6F6F">● кто уже собрал СТО</span><span style="color:#FFB547">● Мепарт сегодня</span><span style="color:#46E3A3">● с решением «Мепарт точка»</span><span style="color:#FF8FD1">● разрыв</span></div>
+
+<h2>ЧТО ПОЛУЧАЕТ СЕРВИС И ЧТО ПОЛУЧАЕТ МЕПАРТ</h2>
+<div class="two">
+<div class="card2"><div class="n">СЕРВИС ПОЛУЧАЕТ</div><b>Сеть и поток клиентов</b><span>Поток клиентов без затрат на рекламу · QR-система доставки без склада · запчасти Мепарт с доставкой за часы · рассрочка для клиентов и деньги на оборотку · Академия, вывеска и бренд «Мепарт точка»</span></div>
+<div class="card2"><div class="n">МЕПАРТ ПОЛУЧАЕТ</div><b>Закупку сервиса</b><span>Сервис закупает у Мепарт не менее 10% · работает по стандарту сети · передаёт заказ-наряды с согласия клиента · держит рейтинг качества. Вся сеть работает на оборот одного дистрибьютора</span></div>
+</div>
+
+<h2>QR-ФРАНШИЗА ZAPO: МАГАЗИН БЕЗ СКЛАДА И АРЕНДЫ</h2>
+<div class="cards">
+<div class="card2"><div class="n">01</div><b>Клиент находит деталь</b><span>На Авито или на сайте франчайзи на платформе ZAPO</span></div>
+<div class="card2"><div class="n">02</div><b>Франчайзи принимает заказ</b><span>С ноутбука, из дома: без помещения и склада</span></div>
+<div class="card2"><div class="n">03</div><b>Заказ уходит в Мепарт</b><span>С QR-кодом ZAPO. Оплата и оборот видны в системе</span></div>
+<div class="card2"><div class="n">04</div><b>Мепарт печатает QR</b><span>Клеит на упаковку и сдаёт в Авито Доставку</span></div>
+<div class="card2"><div class="n">05</div><b>Авито везёт клиенту</b><span>Доставка по России в ближайший пункт выдачи</span></div>
+</div>
+
+<h2>ДОРОЖНАЯ КАРТА: ЧЕТЫРЕ ФАЗЫ С РЕШЕНИЕМ GO/NO-GO</h2>
+<div class="cards">
+<div class="card2"><div class="n">МЕС. 1-2 · DISCOVERY</div><b>Проверка допущений</b><span>30-50 сервисов, 15-25 магазинов и пилот QR с ZAPO и Авито Доставкой в Москве</span></div>
+<div class="card2"><div class="n">МЕС. 3-12 · MVP</div><b>Первые подключения</b><span>1 250 сервисов, 630 магазинов и 250 QR-франчайзи</span></div>
+<div class="card2"><div class="n">МЕС. 13-24 · V1</div><b>Масштаб</b><span>5 700 сервисов, 2 900 магазинов, 540 франчайзи. AI-закупщик</span></div>
+<div class="card2"><div class="n">МЕС. 25-36 · V2</div><b>Сеть 15 000 точек</b><span>15 000 точек и 770 франчайзи</span></div>
+</div>
+<p class="mut" style="font-size:12.5px">Деньги на следующую фазу идут только после подтверждённых метрик: подключения, доля закупок, маржа на точку.</p>
+
+<h2>ВСЕ СВЯЗИ И ИСТОЧНИКИ</h2>
+<table><tr><th>Группа</th><th>Связь</th><th>Тип</th><th>Источник</th></tr>
+<tr><td><span class="dot" style="background:#43D3FF"></span>Рынок и деньги</td><td><b>Рынок ремонта</b><br><span class="mut">4-4,3 трлн ₽ в год: запчасти 2,8-3,1 трлн + услуги СТО 1,2 трлн</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Автостат (запчасти 2025); Автостат через vc.ru (услуги СТО 2025)</td></tr>
+<tr><td><span class="dot" style="background:#43D3FF"></span>Рынок и деньги</td><td><b>Автосервисы и парк</b><br><span class="mut">124 793 СТО (80% ИП), сентябрь 2026; 52,8 млн легковых авто, конец 2025</span></td><td><span class="pill f">факт</span></td><td class="mut">Контур.Фокус; МВД</td></tr>
+<tr><td><span class="dot" style="background:#43D3FF"></span>Рынок и деньги</td><td><b>842 дистрибьютора</b><br><span class="mut">Мепарт сегодня - один из 842</span></td><td><span class="pill f">факт</span></td><td class="mut">База 842 дистрибьюторов (abcp)</td></tr>
+<tr><td><span class="dot" style="background:#43D3FF"></span>Рынок и деньги</td><td><b>Онлайн-канал</b><br><span class="mut">~1 трлн ₽ в год (247 млрд × 4)</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Data Insight и ЮKassa</td></tr>
+<tr><td><span class="dot" style="background:#FF6F6F"></span>Кто уже собрал СТО</td><td><b>Большая четвёрка</b><br><span class="mut">Армтек, Форум-Авто, Берг + Москворечье, ПартКом</span></td><td><span class="pill f">факт</span></td><td class="mut">База 842 дистрибьюторов, карта отрасли</td></tr>
+<tr><td><span class="dot" style="background:#FF6F6F"></span>Кто уже собрал СТО</td><td><b>Сети СТО</b><br><span class="mut">Свой Механик ~10 000 (Росско), EveryCar ~9 000 (АВТОКОМ, 6% с оборота)</span></td><td><span class="pill f">факт</span></td><td class="mut">Сайты сетей и союзов</td></tr>
+<tr><td><span class="dot" style="background:#FF6F6F"></span>Кто уже собрал СТО</td><td><b>Бренды вне союзов</b><br><span class="mut">70 брендов из 161 рассеяны по независимым вне союзов</span></td><td><span class="pill f">факт</span></td><td class="mut">ММАМОС (доли 2024); база 842 abcp</td></tr>
+<tr><td><span class="dot" style="background:#FFB547"></span>Мепарт сегодня</td><td><b>Мепарт (Торгзап)</b><br><span class="mut">вне союзов и Big4, склад или поставки через ОАЭ, СТМ Kurosai; доля в закупках СТО ниже 1%</span></td><td><span class="pill o">оценка</span></td><td class="mut">Презентация «Мепарт точка», слайд «Карта связей»</td></tr>
+<tr><td><span class="dot" style="background:#FFB547"></span>Мепарт сегодня</td><td><b>Склад Мепарт</b><br><span class="mut">2+ млн позиций, ВЭД, оборотка</span></td><td><span class="pill c">презентация</span></td><td class="mut">Презентация «Мепарт точка», слайд «Платформа»</td></tr>
+<tr><td><span class="dot" style="background:#FFB547"></span>Мепарт сегодня</td><td><b>Тест QR-заказов с ZAPO</b><br><span class="mut">согласован, прайс Мепарт на сайт ZAPO</span></td><td><span class="pill f">факт</span></td><td class="mut">Встреча в Мепарт 19.11.2026</td></tr>
+<tr><td><span class="dot" style="background:#46E3A3"></span>С решением</td><td><b>Сеть сервисов и магазинов</b><br><span class="mut">10 000 СТО и 5 000 магазинов, запись VIN + наряд + SKU</span></td><td><span class="pill c">цель</span></td><td class="mut">Презентация «Мепарт точка»</td></tr>
+<tr><td><span class="dot" style="background:#46E3A3"></span>С решением</td><td><b>QR-заказ с VIN</b><br><span class="mut">VIN + ID сервиса + SKU в одной записи</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Презентация «Мепарт точка», слайд «Где разрыв»</td></tr>
+<tr><td><span class="dot" style="background:#46E3A3"></span>С решением</td><td><b>QR-франшиза ZAPO</b><br><span class="mut">магазин без склада и аренды, доставка через Авито Доставку</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Презентация «Мепарт точка», встреча на складе ZAPO 10.11.2026</td></tr>
+<tr><td><span class="dot" style="background:#46E3A3"></span>С решением</td><td><b>Доля Мепарт в закупках сервиса</b><br><span class="mut">с 0,1% сегодня до 10% к 5-му году</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Допущение презентации «Мепарт точка»</td></tr>
+<tr><td><span class="dot" style="background:#FF8FD1"></span>Где разрыв</td><td><b>VIN - заказ-наряд - запчасть</b><br><span class="mut">банк видит платёж, СТО видит работу, дистрибьютор видит деталь; общей записи нет</span></td><td><span class="pill r">расчёт</span></td><td class="mut">Презентация «Мепарт точка», слайд «Где разрыв»</td></tr>
+</table>
+
+<div class="note"><b>Финмодель в работе.</b> Финансовые показатели сети (оборот, итог по годам, вложения) на этой странице не показаны: файл финмодели пока не найден, цифры будут добавлены после сверки.</div>
+
+<p class="foot">Данные: презентация «Мепарт точка. Рынок aftersales» (ноябрь 2026), встречи на складе ZAPO 10.11 и в Мепарт 19.11.2026, база 842 дистрибьюторов. Каждая связь помечена «факт», «расчёт», «оценка» или «цель».</p>
+<div class="footlinks"><a class="home" href="/">Открыть avtorepar</a><a href="/zapo/">Карта связей ZAPO</a><a href="/graph/">Карта отрасли</a></div>
+</div></body></html>
